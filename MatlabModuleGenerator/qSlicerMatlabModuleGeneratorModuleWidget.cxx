@@ -171,7 +171,7 @@ void qSlicerMatlabModuleGeneratorModuleWidget::generateModuleClicked()
   Q_D(qSlicerMatlabModuleGeneratorModuleWidget);
   QString moduleName=d->lineEdit_GeneratorModuleName->text();
   vtkStdString result=d->logic()->GenerateModule(moduleName.toLatin1(), d->lastInterfaceDefinitionFilename, d->lastMatlabFunctionFilename);
-  d->textEdit_GeneratorResults->setText(QString(result));
+  d->textEdit_GeneratorResults->setText(QString(result.c_str()));
 
   d->pushButton_EditInterfaceDefinition->setEnabled(!d->lastInterfaceDefinitionFilename.empty());
   d->pushButton_EditMatlabFunction->setEnabled(!d->lastMatlabFunctionFilename.empty());
@@ -181,7 +181,7 @@ void qSlicerMatlabModuleGeneratorModuleWidget::generateModuleClicked()
 void qSlicerMatlabModuleGeneratorModuleWidget::editInterfaceDefinitionClicked()
 {
   Q_D(qSlicerMatlabModuleGeneratorModuleWidget);
-  QString filename = QString::fromLatin1("file:///")+QString::fromLatin1(d->lastInterfaceDefinitionFilename);
+  QString filename = QString::fromLatin1("file:///")+QString::fromLatin1(d->lastInterfaceDefinitionFilename.c_str());
   QDesktopServices::openUrl(QUrl(filename, QUrl::TolerantMode));
 }
 
@@ -189,7 +189,7 @@ void qSlicerMatlabModuleGeneratorModuleWidget::editInterfaceDefinitionClicked()
 void qSlicerMatlabModuleGeneratorModuleWidget::editMatlabFunctionClicked()
 {
   Q_D(qSlicerMatlabModuleGeneratorModuleWidget);
-  QString filename = QString::fromLatin1("file:///")+QString::fromLatin1(d->lastMatlabFunctionFilename);
+  QString filename = QString::fromLatin1("file:///")+QString::fromLatin1(d->lastMatlabFunctionFilename.c_str());
   QDesktopServices::openUrl(QUrl(filename, QUrl::TolerantMode));
 }
 
